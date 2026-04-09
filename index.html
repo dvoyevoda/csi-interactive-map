@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSI Campus Interactive Map</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>College of Staten Island Interactive Campus Map</h1>
+        <p>
+          Hover a location marker on the map to see what departments, schools,
+          and offices are listed there.
+        </p>
+      </header>
+
+      <section class="layout">
+        <div class="map-card">
+          <div class="map-frame" id="mapFrame">
+            <img
+              src="map-300.png"
+              alt="College of Staten Island campus map"
+              class="campus-map"
+            />
+            <div class="markers-layer" id="markersLayer"></div>
+          </div>
+        </div>
+
+        <aside class="details-card" id="detailsPanel" aria-live="polite">
+          <h2 class="details-code">Hover a marker</h2>
+          <p class="details-zones">Campus zone information appears here.</p>
+          <ul class="details-list">
+            <li>Move your pointer over a building code marker.</li>
+            <li>On touch devices, tap a marker.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="directory-card">
+        <h2>Map Directory</h2>
+        <p>
+          The list below mirrors the map index and is linked to each marker.
+        </p>
+        <ul id="directoryList" class="directory-list"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

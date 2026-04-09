@@ -1,0 +1,191 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f8fc;
+  --surface: #ffffff;
+  --line: #d8e1ea;
+  --ink: #1f2a37;
+  --muted: #556476;
+  --accent: #0d63c8;
+  --accent-ink: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.app {
+  width: min(1200px, 95vw);
+  margin: 1.5rem auto 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.app-header {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.5vw + 0.9rem, 1.7rem);
+}
+
+.app-header p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+}
+
+.map-card,
+.details-card,
+.directory-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem;
+}
+
+.map-frame {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.campus-map {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+.markers-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 42px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid rgba(13, 99, 200, 0.65);
+  background: rgba(255, 255, 255, 0.9);
+  color: #183a69;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.map-marker:hover,
+.map-marker:focus-visible,
+.map-marker.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.details-code {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.details-zones {
+  margin: 0.35rem 0 0.7rem;
+  color: var(--muted);
+}
+
+.details-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.details-list li {
+  margin-bottom: 0.32rem;
+}
+
+.directory-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.directory-card p {
+  margin: 0.35rem 0 0.7rem;
+  color: var(--muted);
+}
+
+.directory-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.directory-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  background: #fcfdff;
+}
+
+.directory-item button {
+  font: inherit;
+  border: 0;
+  background: transparent;
+  color: #153961;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  padding: 0;
+}
+
+.directory-item button:hover,
+.directory-item button:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.directory-item .code-pill {
+  display: inline-block;
+  min-width: 2.45rem;
+  text-align: center;
+  margin-right: 0.45rem;
+  padding: 0.18rem 0.4rem;
+  border-radius: 999px;
+  color: var(--accent-ink);
+  background: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 950px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
